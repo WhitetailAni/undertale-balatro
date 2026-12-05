@@ -406,10 +406,11 @@ SMODS.Joker {
 	cost = 4,
 	calculate = function(self, card, context)
 		if context.repetition and context.cardarea == G.play then
-			if card.ability.other_card then
-				card.ability.other_card = false
+			local carb = context.blueprint_card or card
+			if carb.ability.other_card then
+				carb.ability.other_card = false
 			else
-				card.ability.other_card = true
+				carb.ability.other_card = true
 				return {
 					repetitions = 1,
 				}
